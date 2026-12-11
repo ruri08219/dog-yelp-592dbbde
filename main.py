@@ -9,6 +9,9 @@ REVIEW = (
 
 
 def main() -> None:
+    # Gate guard: one non-blank line of 1-199 characters.
+    if not 1 <= len(REVIEW) <= 199 or "\n" in REVIEW or not REVIEW.strip():
+        raise ValueError("review must be one line of 1-199 characters")
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(REVIEW + "\n", encoding="utf-8")
